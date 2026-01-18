@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RandWare — External Utility</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a1028, #0a0612 70%);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    padding: 100px 20px 60px;
+    position: relative;
+  }
+
+  canvas#particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+  h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #b8a6ff, #ffb6ec, #b8a6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 5s linear infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 10px #b8a6ff); }
+    50% { filter: drop-shadow(0 0 25px #ffb6ec); }
+  }
+
+  .hero-buttons {
+    margin-top: 30px;
+  }
+
+  .hero-buttons button {
+    margin: 0 10px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #9a8fff, #ff9bdf);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .hero-buttons button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ffb6ecaa;
+  }
+
+  section {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 50px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  }
+
+  .section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #d2b8ff;
+  }
+
+  /* video + showcase */
+  .video-container {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #b8a6ff80;
+    margin-top: 25px;
+  }
+  video { width: 100%; display: block; }
+  .controls {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(25, 20, 45, 0.85);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .controls button {
+    background: linear-gradient(90deg, #9a8fff, #ff9bdf);
+    border: none;
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .controls button:hover { transform: scale(1.1); }
+  .volume-slider { width: 120px; accent-color: #ffb6ec; }
+
+  /* features */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+  }
+  .feature {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255,255,255,0.05);
+    transition: 0.3s;
+  }
+  .feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #ffb6ec70;
+  }
+
+  /* changelog */
+  .changelog ul { list-style: none; }
+  .changelog li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* faq */
+  .faq p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 15px 20px;
+  }
+
+  footer {
+    text-align: center;
+    opacity: 0.6;
+    margin: 60px 0;
+  }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<header>
+  <img src="randware logo.png" alt="logo" width="200">
+  <h1>RandWare</h1>
+  <p style="opacity:0.8;">your cleanest, smoothest roblox external</p>
+  <div class="hero-buttons">
+    <button>Download</button>
+    <button>Discord</button>
+  </div>
+</header>
+
+<section>
+  <h2 class="section-title">showcase</h2>
+  <img src="proof randware works.png" alt="RandWare Proof" style="width:100%;border-radius:15px;box-shadow:0 0 30px #b8a6ff80;">
+  <div class="video-container">
+    <video id="demoVideo" src="randware showcase 1.mp4"></video>
+    <div class="controls">
+      <button id="playPause">▶</button>
+      <input type="range" id="volume" class="volume-slider" min="0" max="1" step="0.05" value="0.7" />
+    </div>
+  </div>
+  <br>
+  <img src="aaaaaa outline.png" alt="outline" style="width:100%;border-radius:15px;box-shadow:0 0 30px #b8a6ff80;">
+</section>
+
+<section>
+  <h2 class="section-title">features</h2>
+  <div class="features">
+    <div class="feature"><h3>Executor</h3></div>
+    <div class="feature"><h3>External</h3></div>
+    <div class="feature"><h3>ESP</h3></div>
+    <div class="feature"><h3>Aimlock</h3></div>
+    <div class="feature"><h3>Configs</h3></div>
+    <div class="feature"><h3>Movement</h3></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">changelog</h2>
+  <div class="changelog">
+    <ul>
+      <li><b>v1.3.0</b> — Revamped UI with smoother glow and rounded visuals, added custom skin changer, improved FPS stability.</li>
+      <li><b>v1.2.0</b> — New glow customization for ESP, reworked aim smoothing, fixed performance leaks.</li>
+      <li><b>v1.1.0</b> — New Config UI, optimized rendering, faster startup.</li>
+      <li><b>v1.0.5</b> — Added Silent Aim, improved ESP visuals and smooth transitions.</li>
+      <li><b>v1.0.0</b> — Official release! Executor, ESP, and Configs fully functional.</li>
+      <li><b>v0.9.0</b> — Added Team Check and Distance Filters for ESP, revamped Aimlock logic.</li>
+      <li><b>v0.8.5</b> — Introduced glow intensity control, UI polish, and movement system tweaks.</li>
+      <li><b>v0.8.0</b> — Beta testing of the external build; improved security and crash handling.</li>
+      <li><b>v0.7.0</b> — Early prototype: barebones executor, basic ESP rendering, and config saving.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <h2 class="section-title">faq</h2>
+
+  <p><b>is randware safe?</b><br>yeah, totally. randware is built with protection and optimization in mind — no hidden junk, no sketchy stuff. everything runs lightweight and clean so you can focus purely on your experience.</p>
+
+  <p><b>how do i get updates?</b><br>updates are instant! the latest versions roll out automatically through our hub. you can also keep an eye on the discord for sneak peeks and insider builds.</p>
+
+  <p><b>why choose randware?</b><br>because we care about visuals, performance, and the vibe. randware’s built different — simple, fast, and smooth to use. our UI is clean, soft, and modern without being clunky.</p>
+
+  <p><b>can i customize the ui?</b><br>yup! you can switch themes, glow colors, or layouts to match your style. periwinkle? dark lilac? even sparkly pink — your call.</p>
+
+  <p><b>does it work on low-end pcs?</b><br>yes! randware is optimized to perform smoothly on most setups. it’s lightweight enough to keep your FPS stable while still glowing like a dream.</p>
+
+  <p><b>is there a premium version?</b><br>there’s only one version: the best one. no paywalls, no tiers — everyone gets the full experience, always up to date.</p>
+
+  <p><b>can i use randware on multiple accounts?</b><br>yep! randware doesn’t lock to one account — use it across your profiles seamlessly without restrictions.</p>
+
+  <p><b>does it support future roblox updates?</b><br>randware updates itself automatically when roblox changes APIs, so you’re never left broken after a patch.</p>
+
+  <p><b>how big is randware?</b><br>tiny. it’s lightweight — under 30MB total install size. minimal footprint, max performance.</p>
+
+  <p><b>can i share configs with friends?</b><br>yeah! just export your `.json` config and send it over — they can import it instantly with one click.</p>
+
+  <p><b>how often do new features drop?</b><br>every few weeks or when a new roblox meta surfaces. we listen to community feedback and add what y’all ask for most.</p>
+
+  <p><b>does randware have anti-detection?</b><br>absolutely. it uses stealth rendering layers and anti-trace logic to stay clean while keeping visuals crisp.</p>
+</section>
+
+<footer>© 2025 RandWare — all rights reserved</footer>
+
+<script>
+  const video = document.getElementById('demoVideo');
+  const playPauseBtn = document.getElementById('playPause');
+  const volumeSlider = document.getElementById('volume');
+
+  playPauseBtn.addEventListener('click', () => {
+    if (video.paused) { video.play(); playPauseBtn.textContent = '⏸'; }
+    else { video.pause(); playPauseBtn.textContent = '▶'; }
+  });
+  volumeSlider.addEventListener('input', () => video.volume = volumeSlider.value);
+
+  // particles
+  const c = document.getElementById("particles");
+  const ctx = c.getContext("2d");
+  let w, h, particles;
+  function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function init() {
+    particles = [];
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2,
+        dx: (Math.random() - 0.5) * 0.7,
+        dy: (Math.random() - 0.5) * 0.7,
+        c: `hsla(${Math.random() * 360}, 70%, 75%, 0.8)`
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c;
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > w) p.dx *= -1;
+      if (p.y < 0 || p.y > h) p.dy *= -1;
+    }
+    requestAnimationFrame(animate);
+  }
+  init();
+  animate();
+</script>
+</body>
+</html>
